@@ -1,6 +1,6 @@
 # Exif tools
 
-Version : 2.1.1
+Version : 2.1.2
 
 Application pour visualiser et modifier les exif d'une photo.
 

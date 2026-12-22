@@ -11,7 +11,7 @@ from editor import resource_path
 from editor.crash_report import CrashReporter
 from editor.main_window import MainWindow
 
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 GITHUB_REPO = "julsql/exif-tools"
 
 
