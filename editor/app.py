@@ -8,6 +8,7 @@ from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from editor import resource_path
+from editor.crash_report import CrashReporter
 from editor.main_window import MainWindow
 
 VERSION = "2.1.1"
@@ -48,8 +49,13 @@ def main_qt() -> None:
     icon_path = resource_path("assets/icon.png")
     app.setWindowIcon(QIcon(icon_path))
 
+    reporter = CrashReporter(VERSION)
+    reporter.install()
+
     win = MainWindow(app)
     win.show()
+
+    reporter.watch_native_crashes()
 
     check_update_qt(win)
 
