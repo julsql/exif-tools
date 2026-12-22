@@ -28,6 +28,15 @@ python3 main.py
 
 L'IA est détectée au lancement : sans `torch`/`birder`, la reconnaissance d'espèce est masquée.
 
+En cas de crash, une popup propose d'envoyer le rapport (version, OS, trace sans le nom
+d'utilisateur) au développeur. Rien n'est envoyé sans clic sur « Envoyer au dev ».
+
+Tests :
+
+```shell
+python3 -m unittest discover -s tests
+```
+
 Pour incrémenter de version, modifier le fichier `version.txt` et lancer
 
 ```shell
