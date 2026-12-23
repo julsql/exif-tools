@@ -217,6 +217,8 @@ class ImagePanel(QWidget):
         self.current_index = images.index(image_path)
 
     def load_from_path(self, path: str) -> None:
+        # Qt renvoie des chemins avec "/", y compris sous Windows
+        path = os.path.normpath(path)
         self.image_path = path
         self._build_image_list_from_path(path)
         self.load_image()
