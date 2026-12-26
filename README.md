@@ -43,6 +43,12 @@ Pour incrémenter de version, modifier le fichier `version.txt` et lancer
 python3 bump_version.py
 ```
 
+## Mise à jour
+
+L'application installée propose au démarrage (et via Aide > Mise à jour) de télécharger la nouvelle
+release, vérifie son empreinte SHA-256, remplace l'application et la relance. Lancée depuis les
+sources, ou depuis un dossier non modifiable, elle renvoie vers la page de la release.
+
 ## Build l'application pour la déployer
 
 ### Faire l'exécutable linux

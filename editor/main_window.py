@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
     QDialog,
 )
 
+from editor import updater
 from editor import resource_path
 from editor.config_manager import ConfigManager
 from editor.exif_utils import has_specie
@@ -32,8 +33,9 @@ class MainWindow(QMainWindow):
     DEFAULT_WIDTH = 1200
     DEFAULT_APP_TITLE = "Éditeur Exif"
 
-    def __init__(self, app):
+    def __init__(self, app, version: str = "0"):
         super().__init__()
+        self.version = version
 
         self.app = app
         self.style_data = StyleData()
@@ -348,44 +350,7 @@ class MainWindow(QMainWindow):
         QMessageBox.information(self, "À propos", "Éditeur Exif\nVersion 2.1.3\n© 2025 Jul SQL")
 
     def _update(self):
-        from PyQt6.QtWidgets import QMessageBox, QLabel
-        from PyQt6.QtCore import Qt
-
-        msg = QMessageBox(self)
-        msg.setWindowTitle("Mise à jour")
-        msg.setIcon(QMessageBox.Icon.Information)
-
-        msg.setText(
-            """
-            <p>
-            Pour mettre à jour, téléchargez la nouvelle version sur GitHub.
-            </p>
-
-            <p>
-            <a href="https://github.com/julsql/exif-tools/releases/latest">
-            https://github.com/julsql/exif-tools/releases/latest
-            </a>
-            </p>
-
-            <p>
-            Sinon, modifiez le fichier <b>install.sh</b> avec la nouvelle version
-            (Version 2.1.3) et lancez le script dans un terminal.
-            </p>
-            """
-        )
-
-        msg.setStandardButtons(QMessageBox.StandardButton.Ok)
-
-        # 🔑 Rendre le lien cliquable
-        label = msg.findChild(QLabel)
-        if label is not None:
-            label.setTextFormat(Qt.TextFormat.RichText)
-            label.setTextInteractionFlags(
-                Qt.TextInteractionFlag.TextBrowserInteraction
-            )
-            label.setOpenExternalLinks(True)
-
-        msg.exec()
+        updater.check_for_update(self, self.version, silent=False)
 
     def reset_window(self) -> None:
         self.resize(self.DEFAULT_WIDTH, self.DEFAULT_HEIGHT)
