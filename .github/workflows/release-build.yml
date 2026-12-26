@@ -178,6 +178,8 @@ jobs:
 
           [Run]
           Filename: "{app}\{#MyAppExeName}"; Description: "Lancer ExifTools"; Flags: nowait postinstall skipifsilent
+          ; Mise à jour depuis l'app (/SILENT) : relancer sans les droits administrateur
+          Filename: "{app}\{#MyAppExeName}"; Flags: nowait skipifnotsilent runasoriginaluser
           "@ | Set-Content -Encoding UTF8 installer.iss
 
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
