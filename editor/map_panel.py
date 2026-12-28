@@ -106,10 +106,10 @@ class MapPanel(QWidget):
 
         profile = self.view.page().profile()
         from editor.app import VERSION
-        user_agent = f"exif_tools/{VERSION} (+https://github.com/juliettedebono/exif_tools)"
+        user_agent = f"exif_tools/{VERSION} (+https://github.com/julsql/exif-tools)"
         profile.setHttpUserAgent(user_agent)
         self._tile_interceptor = _TileRequestInterceptor(
-            referer="https://github.com/juliettedebono/exif_tools",
+            referer="https://github.com/julsql/exif-tools",
             user_agent=user_agent,
         )
         profile.setUrlRequestInterceptor(self._tile_interceptor)
