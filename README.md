@@ -66,3 +66,5 @@ Write the number in `version.txt` (no trailing newline), run `python3 bump_versi
 
 To build locally: `pip install pyinstaller`, then `pyinstaller --noconfirm --clean ExifTools.spec`
 (prefix `EXIFTOOLS_EDITION=lite` for lite); output in `dist/`.
+
+More: [docs/development.md](docs/development.md).
