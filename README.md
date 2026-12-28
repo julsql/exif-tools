@@ -1,79 +1,70 @@
 # Exif tools
 
-Version : 2.1.3
+Desktop application to view and edit the EXIF metadata of a photo, with a map for GPS coordinates and
+optional AI species recognition. Python and PyQt6; the user interface is in French.
 
-Application pour visualiser et modifier les exif d'une photo.
-
-- Ouvrir la photo et la visualiser
-- Visualiser ses métadonnées (nom, format, poids, dimensions, date de prise de vue/modification, coordonnées gps)
-- Modifier les métadonnées : Date de création et coordonnées géographiques
-- Visualiser les coordonnées sur une carte (uniquement en ligne)
-- Modifier les coordonnées via la carte
-
-## Aperçu
+[Latest release](https://github.com/julsql/exif-tools/releases/latest)
 
 <p align="center">
-  <img src="docs/screenshots/editor.jpg" alt="Photo, métadonnées et carte" width="90%">
+  <img src="docs/screenshots/editor.jpg" alt="Photo, metadata and map" width="90%">
 </p>
 
-<sub>Métadonnées de démonstration. Photo : Uoaei1, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Papilio_machaon_Mitterbach_01.jpg).</sub>
+<sub>Demonstration metadata. Photo: Uoaei1, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Papilio_machaon_Mitterbach_01.jpg).</sub>
 
-Pour lancer l'application, lancer dans un terminal :
+## Features
+
+- View photos (JPG, PNG, GIF) and their metadata, browse to the next or previous one
+- Edit the creation date and geographic coordinates, directly or from a map
+- Species recognition with a link to iNaturalist (full edition)
+- Light and dark themes
+
+## Getting started
+
+### Prerequisites
+
+Python 3 with `pip` (release builds use Python 3.15).
+
+### Installation
+
+Installers are attached to the [latest release](https://github.com/julsql/exif-tools/releases/latest)
+(`.dmg`, `-setup.exe`, `.tar.gz`), in two editions: **lite** (no AI) and **full** (not available on
+Windows or Intel Macs).
+
+On Linux: `./scripts/install-86_64.sh` (x86_64, `EDITION=full` for the full edition) or
+`./scripts/install-all.sh` (Debian/Ubuntu, from source, uses `sudo apt`); `./scripts/uninstall.sh`
+removes it. `install-arm64.sh` and `install-mac.sh` are out of date.
+
+From source:
 
 ```bash
-pip install -r requirements.txt       # édition full (avec reconnaissance d'espèce par IA)
-pip install -r requirements-lite.txt  # édition lite (sans IA, légère)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt       # full edition
+pip install -r requirements-lite.txt  # or lite edition
+```
+
+### Run
+
+```bash
 python3 main.py
 ```
 
-L'IA est détectée au lancement : sans `torch`/`birder`, la reconnaissance d'espèce est masquée.
+## Configuration
 
-En cas de crash, une popup propose d'envoyer le rapport (version, OS, trace sans le nom
-d'utilisateur) au développeur. Rien n'est envoyé sans clic sur « Envoyer au dev ».
+Settings and the recognition model (downloaded from Hugging Face) are stored in `~/.exiftools/`. The
+app checks GitHub for updates at launch; a crash report is only sent if you click "Envoyer au dev".
 
-Tests :
+## Tests
 
-```shell
+```bash
 python3 -m unittest discover -s tests
 ```
 
-Pour incrémenter de version, modifier le fichier `version.txt` et lancer
+## Deployment
 
-```shell
-python3 bump_version.py
-```
+Write the number in `version.txt` (no trailing newline), run `python3 bump_version.py`, push a tag
+`X.Y.Z` (no `v`) and publish a GitHub release: CI builds and attaches the installers.
 
-## Build l'application pour la déployer
+To build locally: `pip install pyinstaller`, then `pyinstaller --noconfirm --clean ExifTools.spec`
+(prefix `EXIFTOOLS_EDITION=lite` for lite); output in `dist/`.
 
-### Faire l'exécutable linux
-
-Dans une machine linux (ou VM)
-
-```bash
-pip install pyinstaller
-pyinstaller --noconfirm --clean ExifTools.spec                          # full
-EXIFTOOLS_EDITION=lite pyinstaller --noconfirm --clean ExifTools.spec   # lite
-```
-
-### Faire l'application linux
-
-Armature 64
-
-```bash
-chmod +x ./install-arm64.sh
-./install-arm64.sh
-```
-
-Autre
-
-```bash
-chmod +x ./install-all.sh
-./install-all.sh
-```
-
-Désinstaller
-
-```bash
-chmod +x ./uninstall.sh
-./uninstall.sh
-```
+More: [docs/development.md](docs/development.md).
