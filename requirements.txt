@@ -27,7 +27,7 @@ onnxscript==0.7.2
 polars==2.1.0
 polars-runtime-32==2.1.0
 protobuf==7.36.2
-pyarrow==26.0.0
+pyarrow==26.0.1
 pycocotools==2.0.11
 Pygments==2.21.0
 pyparsing==3.3.3
